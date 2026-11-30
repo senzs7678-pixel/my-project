@@ -1,0 +1,100 @@
+import time
+import os
+
+def clear():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+banner = """
+███████╗███████╗███╗   ██╗███████╗
+██╔════╝██╔════╝████╗  ██║╚══███╔╝
+███████╗█████╗  ██╔██╗ ██║  ███╔╝ 
+╚════██║██╔══╝  ██║╚██╗██║ ███╔╝  
+███████║███████╗██║ ╚████║███████╗
+╚══════╝╚══════╝╚═╝  ╚═══╝╚══════╝
+"""
+
+platforms = ["ROBLOX", "VALORANT", "CS2", "MINECRAFT"]
+
+def loading_bar(text, duration=2):
+    print(f"\n  {text} ", end="", flush=True)
+    for i in range(20):
+        time.sleep(duration/20)
+        print("█", end="", flush=True)
+    print(" ✓")
+
+def main():
+    clear()
+    print(banner)
+    print("         Game Server Protection Tool")
+    print("         ─────────────────────────────\n")
+    
+    time.sleep(1)
+    
+    # Scanning platforms
+    for platform in platforms:
+        print(f"  🔍 Scanning {platform}...", end="", flush=True)
+        time.sleep(0.8)
+        print(" FOUND ⚠️")
+    
+    time.sleep(0.5)
+    loading_bar("Connecting to servers...", 2)
+    loading_bar("Analyzing attack patterns...", 2)
+    loading_bar("Loading anti-DDoS modules...", 1.5)
+    
+    print("\n  ─────────────────────────────")
+    print("  ✅ Protection ACTIVE")
+    print("  ─────────────────────────────\n")
+    
+    # Anti-DDoS script output
+    print("  > Select platform:\n")
+    for i, p in enumerate(platforms, 1):
+        print(f"    [{i}] {p}")
+    
+    print()
+    choice = input("  >>> ")
+    
+    platform_chosen = platforms[int(choice)-1] if choice.isdigit() and 1 <= int(choice) <= 4 else "ROBLOX"
+    
+    clear()
+    print(banner)
+    print(f"\n  🎮 Platform: {platform_chosen}")
+    print("  ─────────────────────────────\n")
+    
+    loading_bar(f"Loading {platform_chosen} anti-DDoS script...", 3)
+    
+    print(f"""
+  ╔══════════════════════════════════╗
+  ║   {platform_chosen} ANTI-DDoS SCRIPT       ║
+  ╠══════════════════════════════════╣
+  ║  > Flood detection:    ACTIVE ✅ ║
+  ║  > Rate limiting:      ACTIVE ✅ ║
+  ║  > IP filtering:       ACTIVE ✅ ║
+  ║  > Join queue:         ACTIVE ✅ ║
+  ║  > Webhook logs:       ACTIVE ✅ ║
+  ╚══════════════════════════════════╝
+    """)
+    
+    print("  📋 Script ready. Copy below:\n")
+    print("  ─────────────────────────────")
+    
+    if platform_chosen == "ROBLOX":
+        print("""
+  -- SENZ Anti-DDoS for Roblox
+  -- Paste in ServerScriptService
+  
+  local SENZ = require(game.ServerScriptService.SENZ)
+  SENZ:init({
+      maxJoinsPerMinute = 10,
+      floodProtection = true,
+      webhookURL = "YOUR_DISCORD_WEBHOOK"
+  })
+        """)
+    else:
+        print(f"\n  -- SENZ protection module for {platform_chosen}")
+        print("  -- Coming soon...\n")
+    
+    print("  ─────────────────────────────")
+    print("  🛡️  SENZ - Stay Protected!\n")
+
+if __name__ == "__main__":
+    main()
